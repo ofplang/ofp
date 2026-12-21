@@ -112,12 +112,19 @@ dependencies = [
 # still this package's statement that it has been tried. It has: this suite
 # passes against 0.6.0, its examples included.
 #
-# The floor stays where it was: nothing here calls the new script, so requiring
-# it would exclude a working combination for nothing. The sibling floors stay
-# too -- schedule 0.20.2 and run 0.20.2 are the releases that dropped their own
-# validate bound, and without them a resolver can still land on a sibling that
-# holds validate below 0.5.
-    "ofplang-validate>=0.4.1,<0.7",
+# The floor moves to 0.6.1 with it, which it did not have to do when the bound
+# was first widened. `ofp provenance` dispatches to
+# `ofplang.validate.provenance_cli`, and that module arrived in 0.6: against an
+# older validate the subcommand sits in this package's usage text and then fails
+# to import. A floor is how a package says it needs something, and this one now
+# does. 0.6.1 rather than 0.6 because that is where `ofp provenance` answers a
+# missing path the way `ofp validate` does -- in 0.6 the two sat side by side and
+# gave different exit codes for the same mistake, which is this package's problem
+# to avoid, not only validate's. The sibling floors stay where they are --
+# schedule 0.20.2 and run 0.20.2 are the releases that dropped their own validate
+# bound, and without them a resolver can still land on a sibling that holds
+# validate below 0.5.
+    "ofplang-validate>=0.6.1,<0.7",
 #
 # `ofplang-schedule<0.22` admits 0.21.0, whose reader stopped holding v0's rules and
 # asks `ofplang-validate` for them instead (schedule design.md D72). It refuses a few

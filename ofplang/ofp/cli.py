@@ -24,6 +24,9 @@ from collections.abc import Sequence
 # subcommand fails with a clear message if its package is somehow missing.
 _SUBCOMMANDS: dict[str, str] = {
     "validate": "ofplang.validate.cli",
+    # Same distribution as `validate`, a second console script of its own. It
+    # needs ofplang-validate 0.6, which is why this package's floor is there.
+    "provenance": "ofplang.validate.provenance_cli",
     "schedule": "ofplang.schedule.cli",
     "run": "ofplang.run.cli",
     "export": "ofplang.export.cli",
@@ -42,6 +45,7 @@ The umbrella CLI for the Object-flow Programming Language toolchain.
 
 commands:
   validate    check a workflow document is well-formed portable v0
+  provenance  read where a workflow's content and Objects come from
   schedule    compute a schedule for a workflow
   run         execute a workflow (rolling-horizon runner / simulator)
   export      write documents out for people to read (a single-file viewer)

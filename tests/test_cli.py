@@ -23,7 +23,8 @@ def test_help_goes_to_stdout_and_succeeds(capsys: pytest.CaptureFixture[str]) ->
     assert main(["--help"]) == 0
     out = capsys.readouterr().out
     assert "usage: ofp" in out
-    assert "validate" in out and "schedule" in out and "run" in out and "export" in out
+    for command in ("validate", "provenance", "schedule", "run", "export"):
+        assert command in out
 
 
 def test_version(capsys: pytest.CaptureFixture[str]) -> None:
@@ -47,6 +48,16 @@ def test_dispatches_to_subcommand() -> None:
     # through unchanged. (`validate --help` would instead raise SystemExit from
     # argparse, which is correct at runtime but awkward to assert on here.)
     assert main(["validate", "no-such-file.yaml"]) == 2
+
+
+def test_dispatches_to_provenance() -> None:
+    # `provenance` lives in the same distribution as `validate`, but in a module
+    # of its own that arrived in ofplang-validate 0.6 -- which is why this
+    # package floors validate there (at 0.6.1, where the two answer a missing
+    # path alike). That agreement is what this asserts: the same probe as above,
+    # the same exit 2.
+    argv = ["provenance", "content", "no-such-file.yaml", "--from", "inputs.a", "--to", "outputs.b"]
+    assert main(argv) == 2
 
 
 def test_dispatches_to_export(capsys: pytest.CaptureFixture[str]) -> None:
